@@ -42,7 +42,9 @@ for (const q of questions) {
   if (!["Easy", "Medium", "Hard"].includes(q.difficulty)) errors.push(`${at} difficulty must be Easy, Medium or Hard`);
   if (!q.type) errors.push(`${at} needs a type`);
   if (q.image && !existsSync(new URL(`../public${q.image}`, import.meta.url))) errors.push(`${at} image not found: ${q.image}`);
-  if (q.options && !(q.correct >= 0 && q.correct < q.options.length)) errors.push(`${at} needs the index of the correct option`);
+  // A question with no solution yet may also leave out its correct option.
+  const unanswered = q.correct === undefined && !solutions.some((s) => s.questionId === q.id);
+  if (q.options && !unanswered && !(q.correct >= 0 && q.correct < q.options.length)) errors.push(`${at} needs the index of the correct option`);
   if (!q.sample && !Number.isInteger(q.year)) errors.push(`${at} is not a sample, so it needs its examination year`);
   if (q.sample && q.year !== null) errors.push(`${at} is a sample, so year must be null`);
 }
