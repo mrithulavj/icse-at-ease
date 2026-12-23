@@ -4,22 +4,15 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Printer, RotateCcw, Search } from "lucide-react";
 import { QuestionCard } from "./QuestionCard";
-import { chapters, plural, questions, solutions, subjects, topics } from "@/lib/data";
+import { chapters, chaptersOf, plural, questions, solutions, subjects, topics } from "@/lib/data";
 
-const NEWEST_EXAM_YEAR = 2026;
 const PAGE_SIZE = 25;
 const paperOrder = new Intl.Collator("en", { numeric: true });
-const examYears = [
-  ...new Set([
-    ...Array.from({ length: 15 }, (_, i) => NEWEST_EXAM_YEAR - i),
-    ...questions.flatMap((q) => (q.year ? [q.year] : [])),
-  ]),
-].sort((a, b) => b - a);
-const marksList = [...new Set(questions.map((q) => q.marks))].sort((a, b) => a - b);
-const types = [...new Set(questions.map((q) => q.type))].sort();
 const solutionById = new Map(solutions.map((s) => [s.questionId, s]));
 const chapterById = new Map(chapters.map((c) => [c.id, c]));
 const topicById = new Map(topics.map((t) => [t.id, t]));
+const subjectOf = (chapterId: string) => chapterById.get(chapterId)?.subject ?? "";
+const inSubject = (subject: string) => questions.filter((q) => !subject || subjectOf(q.chapterId) === subject);
 
 type SelectProps = {
   label: string;
@@ -56,11 +49,31 @@ export function QuestionBank() {
   const difficulty = get("difficulty");
   const type = get("type");
 
+  // Years, marks and types are offered only where the chosen subject (or the chosen chapter's subject) has questions.
+  const scope = subject || subjectOf(chapter);
+  const pool = inSubject(scope);
+  const examYears = [...new Set(pool.flatMap((q) => (q.year ? [q.year] : [])))].sort((a, b) => b - a);
+  const marksList = [...new Set(pool.map((q) => q.marks))].sort((a, b) => a - b);
+  const types = [...new Set(pool.map((q) => q.type))].sort();
+
   const update = (changes: Record<string, string>) => {
     const next = new URLSearchParams(params.toString());
     Object.entries(changes).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)));
     setShown(PAGE_SIZE);
     window.history.replaceState(null, "", next.size ? `?${next}` : window.location.pathname);
+  };
+
+  // Drops a year, marks or type the new subject does not have, so switching cannot leave a hidden filter on.
+  const changeSubject = (value: string) => {
+    const next = inSubject(value);
+    update({
+      subject: value,
+      chapter: "",
+      topic: "",
+      ...(year !== "sample" && !next.some((q) => String(q.year) === year) && { year: "" }),
+      ...(!next.some((q) => String(q.marks) === marks) && { marks: "" }),
+      ...(!next.some((q) => q.type === type) && { type: "" }),
+    });
   };
 
   const needle = search.trim().toLowerCase();
@@ -82,9 +95,13 @@ export function QuestionBank() {
             .toLowerCase()
             .includes(needle)),
     );
-  // One year reads like the paper itself; otherwise questions are grouped by chapter, newest first.
+  // One year reads like the paper itself, one subject at a time; otherwise questions are grouped by chapter, newest first.
   const results = year
-    ? [...matches].sort((a, b) => paperOrder.compare(a.questionNumber ?? "", b.questionNumber ?? ""))
+    ? [...matches].sort(
+        (a, b) =>
+          subjectOf(a.chapterId).localeCompare(subjectOf(b.chapterId)) ||
+          paperOrder.compare(a.questionNumber ?? "", b.questionNumber ?? ""),
+      )
     : [...matches].sort(
         (a, b) =>
           chapterById.get(a.chapterId)!.subject.localeCompare(chapterById.get(b.chapterId)!.subject) ||
@@ -116,14 +133,14 @@ export function QuestionBank() {
 
       <nav aria-label="Browse by year" className="no-print mb-5 flex flex-wrap items-center gap-2">
         <span className="mr-1 text-sm font-medium text-muted">By year</span>
-        {examYears.filter((y) => questions.some((q) => q.year === y)).map((y) => (
+        {examYears.map((y) => (
           <button
             key={y}
             type="button"
             aria-pressed={year === String(y)}
             className={`rounded-full border px-3 py-1 text-sm ${year === String(y) ? "border-accent bg-accent-soft font-medium text-accent-strong" : "border-line text-muted hover:border-accent hover:text-ink"}`}
             // A year starts a fresh view, so an earlier topic choice cannot leave it empty.
-            onClick={() => update({ year: year === String(y) ? "" : String(y), chapter: "", topic: "", q: "", marks: "", difficulty: "", type: "" })}
+            onClick={() => update({ year: year === String(y) ? "" : String(y), subject: scope, chapter: "", topic: "", q: "", marks: "", difficulty: "", type: "" })}
           >
             {y}
           </button>
@@ -147,13 +164,13 @@ export function QuestionBank() {
         <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-3">
           <Select
             label="Subject" all="All subjects" value={subject}
-            onChange={(value) => update({ subject: value, chapter: "", topic: "" })}
+            onChange={changeSubject}
             options={subjects.map((s) => ({ value: s.id, label: s.name }))}
           />
           <Select
             label="Chapter" all="All chapters" value={chapter}
             onChange={(value) => update({ chapter: value, topic: "" })}
-            options={chapters.filter((c) => !subject || c.subject === subject).map((c) => ({ value: c.id, label: c.name }))}
+            options={subjects.filter((s) => !subject || s.id === subject).flatMap((s) => chaptersOf(s.id)).map((c) => ({ value: c.id, label: c.name }))}
           />
           <Select
             label="Topic" all="All topics" value={topic}
@@ -166,9 +183,9 @@ export function QuestionBank() {
             options={[
               ...examYears.map((y) => ({
                 value: String(y),
-                label: `${questions.some((q) => q.year === y && q.specimen) ? "Specimen " : ""}${y} (${questions.filter((q) => q.year === y).length})`,
+                label: `${pool.some((q) => q.year === y && q.specimen) ? "Specimen " : ""}${y} (${pool.filter((q) => q.year === y).length})`,
               })),
-              ...(questions.some((q) => q.sample) ? [{ value: "sample", label: "Sample questions" }] : []),
+              ...(pool.some((q) => q.sample) ? [{ value: "sample", label: "Sample questions" }] : []),
             ]}
           />
           <Select
