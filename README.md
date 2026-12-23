@@ -29,6 +29,19 @@ educationobserver.com (not checked against CISCE originals). Solutions, difficul
 were written for this project. Entries with `"sample": true` are not from any board paper.
 Check the chapter list against the current CISCE syllabus for your exam year.
 
+### Adding Physics flashcards
+
+The Physics chapters are in `chapters.json` and have no cards yet. Add each card to `formulas.json`
+with the chapter's `id` as `chapterId`:
+
+```json
+{ "id": "phy-force-1", "chapterId": "phy-force", "name": "Front of the card", "formula": "Back of the card", "variables": [{ "symbol": "F", "meaning": "what it stands for" }] }
+```
+
+`variables` can be `[]`; `explanation` and `example` are optional.
+Chapter ids: `phy-force`, `phy-work-energy-power`, `phy-machines`, `phy-refraction`, `phy-lens`,
+`phy-sound`, `phy-current`, `phy-household-circuits`, `phy-calorimetry`.
+
 ### Adding a real previous year question
 
 Add to `questions.json` (only after checking it against the original paper):

@@ -1,40 +1,86 @@
 @import "tailwindcss";
 
-@theme {
-  --color-paper: #faf8f3;
-  --color-surface: #fffefb;
-  --color-ink: #17233d;
-  --color-muted: #5b6478;
-  --color-line: #e6e1d5;
-  --color-sage: #3f6f58;
-  --color-sage-dark: #315944;
-  --color-sage-soft: #edf3ee;
-  --color-amber-soft: #fdf3da;
-  --color-amber-line: #e4bd62;
-  --color-amber-ink: #7a5408;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-math: "Cambria Math", "STIX Two Math", Cambria, "Times New Roman", serif;
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palette: edit the values here to restyle the whole site, in both themes. */
+:root {
+  color-scheme: light;
+  --paper: #fbfbfc;
+  --surface: #ffffff;
+  --ink: #16171d;
+  --muted: #676a78;
+  --line: #e9e9ef;
+  --accent: #4353d9;
+  --accent-strong: #3240b4;
+  --accent-soft: #eef0fd;
+  --on-accent: #ffffff;
+  --amber-soft: #fff6dd;
+  --amber-line: #e8c268;
+  --amber-ink: #7c5300;
+  --danger-soft: #fdf0f0;
+  --danger-line: #f3caca;
+  --danger-ink: #8f2222;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --paper: #0e0f13;
+  --surface: #16171d;
+  --ink: #ececf2;
+  --muted: #9b9eae;
+  --line: #282a34;
+  --accent: #98a4ff;
+  --accent-strong: #b5beff;
+  --accent-soft: #1e2138;
+  --on-accent: #0e0f13;
+  --amber-soft: #2b2313;
+  --amber-line: #7a6228;
+  --amber-ink: #f0cd78;
+  --danger-soft: #2b1719;
+  --danger-line: #6b3236;
+  --danger-ink: #f2a9a9;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-line: var(--amber-line);
+  --color-amber-ink: var(--amber-ink);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-danger-ink: var(--danger-ink);
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-math: "STIX Two Text Variable", "Cambria Math", Cambria, "Times New Roman", serif;
 }
 
 @layer base {
   body { @apply bg-paper text-ink font-sans antialiased; }
-  :focus-visible { @apply outline-2 outline-offset-2 outline-sage; }
+  h1, h2 { text-wrap: balance; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
   button:not(:disabled), select, summary { cursor: pointer; }
 }
 
 @utility card { @apply rounded-2xl border border-line bg-surface; }
-@utility card-link { @apply rounded-2xl border border-line bg-surface block p-5 transition-colors hover:border-sage; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-sage disabled:opacity-40; }
-@utility btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-sage bg-sage px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-sage-dark disabled:opacity-40; }
+@utility card-link { @apply rounded-2xl border border-line bg-surface block p-5 transition-colors hover:border-accent; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-accent disabled:opacity-40; }
+@utility btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full border border-accent bg-accent px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong disabled:opacity-40; }
 @utility field { @apply h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm; }
 @utility chip { @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs text-muted; }
 @utility math { @apply font-math; }
-@utility wrap { @apply mx-auto w-full max-w-5xl px-5; }
+@utility wrap { @apply mx-auto w-full max-w-4xl px-5; }
 
 @media print {
-  body { background: #fff; }
+  /* Always print in the light palette. */
+  :root, :root.dark { color-scheme: light; --paper: #fff; --surface: #fff; --ink: #000; --muted: #444; --line: #ccc; --accent: #3240b4; --accent-soft: #eef0fd; --amber-soft: #fff6dd; --amber-ink: #7c5300; --danger-soft: #fdf0f0; --danger-ink: #8f2222; }
   .no-print { display: none !important; }
-  .card { border-color: #ccc; }
   .avoid-break { break-inside: avoid; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

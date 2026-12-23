@@ -18,7 +18,7 @@ export function SolutionSteps({ solution }: { solution?: Solution }) {
               </p>
             )}
             <div className="flex gap-3">
-              <span className="text-sm font-semibold text-sage">{i + 1}</span>
+              <span className="text-sm font-semibold text-accent">{i + 1}</span>
               <div className="min-w-0 flex-1 space-y-2">
                 <p className="text-lg leading-relaxed break-words"><MathText>{step.working}</MathText></p>
                 {step.formula && (
@@ -30,7 +30,7 @@ export function SolutionSteps({ solution }: { solution?: Solution }) {
                 {step.explanation && <p className="text-sm text-muted">{step.explanation}</p>}
                 {step.importantManipulation && <p className="text-sm font-medium text-amber-ink">{step.importantManipulation}</p>}
                 {step.commonMistake && (
-                  <p className="flex gap-2 rounded-lg border border-red-200 bg-red-50 p-2.5 text-sm text-red-900">
+                  <p className="flex gap-2 rounded-lg border border-danger-line bg-danger-soft p-2.5 text-sm text-danger-ink">
                     <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden />
                     <span><span className="font-semibold">Common mistake: </span>{step.commonMistake}</span>
                   </p>
@@ -40,7 +40,7 @@ export function SolutionSteps({ solution }: { solution?: Solution }) {
           </li>
         ))}
       </ol>
-      <p className="mt-4 rounded-xl bg-sage-soft px-4 py-3">
+      <p className="mt-4 rounded-xl bg-accent-soft px-4 py-3">
         <span className="font-semibold">Answer: </span>
         <MathText>{solution.answer}</MathText>
       </p>

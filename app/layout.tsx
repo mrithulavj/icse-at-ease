@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/stix-two-text";
 import "./globals.css";
 
+// Runs before the page paints, so a saved dark theme does not flash light first.
+const themeScript = `try{if(localStorage.getItem("icse-at-ease:theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
+
 export const metadata: Metadata = {
-  title: { default: "ICSE at Ease · Class 10 Mathematics", template: "%s · ICSE at Ease" },
-  description: "Revise formulas and practise ICSE Class 10 Mathematics questions, chapter by chapter.",
+  title: { default: "ICSE at Ease · Class 10", template: "%s · ICSE at Ease" },
+  description: "Revise ICSE Class 10 Mathematics and Physics formulas, and practise Mathematics questions chapter by chapter.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <Header />
         <main className="wrap flex-1 py-10 sm:py-14">{children}</main>

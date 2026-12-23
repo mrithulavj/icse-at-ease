@@ -1,4 +1,5 @@
-export type Chapter = { id: string; number: number; name: string; unit: string };
+export type Subject = "maths" | "physics";
+export type Chapter = { id: string; number: number; name: string; unit: string; subject: Subject };
 export type Topic = { id: string; chapterId: string; name: string };
 export type Formula = {
   id: string;

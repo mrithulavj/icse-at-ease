@@ -28,6 +28,7 @@ unique(formulas, "id", "formulas");
 const questionIds = unique(questions, "id", "questions");
 unique(solutions, "questionId", "solutions");
 
+for (const c of chapters) if (!["maths", "physics"].includes(c.subject)) errors.push(`chapters: ${c.id} needs subject "maths" or "physics"`);
 for (const t of topics) if (!chapterIds.has(t.chapterId)) errors.push(`topics: ${t.id} has unknown chapterId`);
 for (const f of formulas) {
   if (!chapterIds.has(f.chapterId)) errors.push(`formulas: ${f.id} has unknown chapterId`);

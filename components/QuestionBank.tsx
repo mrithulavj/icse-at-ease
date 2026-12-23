@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Printer, RotateCcw, Search } from "lucide-react";
 import { QuestionCard } from "./QuestionCard";
-import { chapters, plural, questions, solutions, topics } from "@/lib/data";
+import { chapters, chaptersOf, plural, questions, solutions, topics } from "@/lib/data";
 
 const NEWEST_EXAM_YEAR = 2026;
 const examYears = [
@@ -114,7 +114,7 @@ export function QuestionBank() {
           <Select
             label="Chapter" all="All chapters" value={chapter}
             onChange={(value) => update({ chapter: value, topic: "" })}
-            options={chapters.map((c) => ({ value: c.id, label: c.name }))}
+            options={chaptersOf("maths").map((c) => ({ value: c.id, label: c.name }))}
           />
           <Select
             label="Topic" all="All topics" value={topic}

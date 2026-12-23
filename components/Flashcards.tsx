@@ -102,13 +102,13 @@ export function Flashcards({ cards }: { cards: Formula[] }) {
         aria-valuemin={0}
         aria-valuemax={cards.length}
       >
-        <div className="bg-sage transition-all" style={{ width: `${(yesCount / cards.length) * 100}%` }} />
+        <div className="bg-accent transition-all" style={{ width: `${(yesCount / cards.length) * 100}%` }} />
         <div className="bg-amber-line transition-all" style={{ width: `${(noCount / cards.length) * 100}%` }} />
       </div>
 
       {completed ? (
         <div className="card mt-5 flex min-h-80 flex-col items-center justify-center gap-5 p-8 text-center">
-          <span className="grid size-12 place-items-center rounded-full bg-sage-soft text-sage">
+          <span className="grid size-12 place-items-center rounded-full bg-accent-soft text-accent">
             <Check size={24} aria-hidden />
           </span>
           <div>
@@ -118,8 +118,8 @@ export function Flashcards({ cards }: { cards: Formula[] }) {
             </p>
           </div>
           <div className="grid w-full max-w-xs grid-cols-2 gap-3 text-sm">
-            <div className="rounded-xl border border-sage/30 bg-sage-soft p-3">
-              <p className="text-2xl font-semibold text-sage-dark">{yesCount}</p>
+            <div className="rounded-xl border border-accent/30 bg-accent-soft p-3">
+              <p className="text-2xl font-semibold text-accent-strong">{yesCount}</p>
               <p className="text-muted">Yes</p>
             </div>
             <div className="rounded-xl border border-amber-line bg-amber-soft p-3">
@@ -149,7 +149,7 @@ export function Flashcards({ cards }: { cards: Formula[] }) {
               <span
                 className={`chip ${
                   !current.isReview && progress[card.id] === "known"
-                    ? "border-sage! text-sage!"
+                    ? "border-accent! text-accent!"
                     : "border-amber-line! text-amber-ink!"
                 }`}
               >
@@ -185,7 +185,7 @@ export function Flashcards({ cards }: { cards: Formula[] }) {
                   </span>
                 )}
                 {card.example && (
-                  <span className="w-full max-w-md rounded-xl bg-sage-soft p-3 text-left text-sm">
+                  <span className="w-full max-w-md rounded-xl bg-accent-soft p-3 text-left text-sm">
                     <span className="font-semibold">Example: </span>
                     <MathText>{card.example}</MathText>
                   </span>

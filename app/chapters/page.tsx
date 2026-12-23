@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ChapterGrid } from "@/components/ChapterGrid";
+import { SubjectChapters } from "@/components/SubjectChapters";
 import { PageHeading } from "@/components/PageHeading";
 
 export const metadata: Metadata = { title: "Chapters" };
@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Chapters" };
 export default function ChaptersPage() {
   return (
     <>
-      <PageHeading title="Mathematics chapters" subtitle="Open a chapter to see its topics and formulas." />
-      <ChapterGrid base="/chapters" />
+      <PageHeading title="Chapters" subtitle="Choose a subject, then a chapter." />
+      <SubjectChapters base="/chapters" />
     </>
   );
 }

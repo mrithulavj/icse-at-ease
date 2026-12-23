@@ -18,7 +18,7 @@ export default async function ChapterFormulasPage({ params }: Props) {
   if (!chapter) notFound();
   return (
     <>
-      <PageHeading title={chapter.name} subtitle="Formula flashcards" back={{ href: "/formulas", label: "Formula Vault" }} />
+      <PageHeading title={chapter.name} subtitle="Formula flashcards" back={{ href: chapter.subject === "maths" ? "/formulas" : `/formulas?subject=${chapter.subject}`, label: "Formula Vault" }} />
       <Flashcards key={chapter.id} cards={formulasOf(chapter.id)} />
     </>
   );
