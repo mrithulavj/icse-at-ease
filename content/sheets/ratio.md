@@ -8,7 +8,7 @@
 - Duplicate ratio of $a:b = a^2 : b^2$
 - Sub-duplicate ratio of $a:b = \sqrt{a} : \sqrt{b}$
 - Triplicate ratio of $a:b = a^3 : b^3$
-- Sub-triplicate ratio of $a:b = \sqrt{a} : \sqrt{b}$
+- Sub-triplicate ratio of $a:b = \sqrt[3]{a} : \sqrt[3]{b}$
 - Reciprocal ratio of $a:b = b:a$
 
 ## Proportion Properties
