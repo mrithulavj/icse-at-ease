@@ -16,6 +16,9 @@ Open http://localhost:3000. To deploy, push this folder to GitHub and import it 
 
 All content is in `data/`. `npm run validate` checks it (it also runs before every build).
 
+The Formula Sheet is in `content/sheets/`, one Markdown file per chapter, named after the chapter id, with maths between `$` signs.
+In `data/` files, write a fraction as `{{top|bottom}}` so it is stacked rather than written with `/`.
+
 | File | What it holds |
 | --- | --- |
 | `chapters.json` | Chapters and their unit |

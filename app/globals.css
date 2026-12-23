@@ -84,3 +84,25 @@
   .avoid-break { break-inside: avoid; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* Stacked fractions: MathText and the formula sheets. */
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.15em; line-height: 1.25; white-space: nowrap; font-size: 0.9em; }
+.frac > span:first-child { padding: 0 0.25em; }
+.frac-den { border-top: 1.5px solid currentColor; padding: 0 0.25em; align-self: stretch; text-align: center; }
+
+.sheet h2 { margin: 1.75rem 0 0.75rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+.sheet > h2:first-child { margin-top: 0; }
+.sheet ul, .sheet ol { padding-left: 1.25rem; }
+.sheet ul { list-style: disc; }
+.sheet ol { list-style: decimal; }
+.sheet li { margin: 0.5rem 0; line-height: 1.9; }
+.sheet li::marker { color: var(--color-muted); }
+.sheet p { margin: 0.75rem 0; line-height: 1.9; }
+.sheet .table-scroll { overflow-x: auto; margin: 0.75rem 0; }
+.sheet table { width: 100%; border-collapse: collapse; }
+.sheet th, .sheet td { border: 1px solid var(--color-line); padding: 0.5rem 0.75rem; text-align: left; }
+.sheet .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+/* Long formulas scroll on their own line on phones instead of widening the page. */
+@media (max-width: 640px) {
+  .sheet :not(td) > .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 0.15em 0; }
+}

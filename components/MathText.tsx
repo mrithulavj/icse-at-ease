@@ -1,11 +1,21 @@
 import { Fragment } from "react";
 
-/** Plain Unicode maths, with [[a, b], [c, d]] drawn as a matrix. */
+/** Plain Unicode maths, with {{top|bottom}} stacked as a fraction and [[a, b], [c, d]] drawn as a matrix. */
 export function MathText({ children }: { children: string }) {
-  const parts = children.split(/(\[\[[^[\]]*\](?:\s*,\s*\[[^[\]]*\])*\])/g);
+  const parts = children.split(/(\{\{[^{}|]*\|[^{}]*\}\}|\[\[[^[\]]*\](?:\s*,\s*\[[^[\]]*\])*\])/g);
   return (
     <span className="math whitespace-pre-wrap">
       {parts.map((part, i) => {
+        if (part.startsWith("{{")) {
+          const [top, bottom] = part.slice(2, -2).split("|");
+          return (
+            <span key={i} className="frac">
+              <span>{top}</span>
+              <span className="sr-only"> over </span>
+              <span className="frac-den">{bottom}</span>
+            </span>
+          );
+        }
         if (!part.startsWith("[[")) return <Fragment key={i}>{part}</Fragment>;
         const rows = [...part.slice(1, -1).matchAll(/\[([^\]]*)\]/g)].map((m) => m[1].split(",").map((v) => v.trim()));
         return (

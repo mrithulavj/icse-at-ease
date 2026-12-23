@@ -1,0 +1,13 @@
+## Circles and Tangents
+- Perpendicular from center to a chord bisects the chord.
+- Equal chords are equidistant from the center.
+- Angle at center = $2 \times \text{angle at circumference}$.
+- Angles in the same segment are equal.
+- Angle in a semicircle is a right angle.
+- Opposite angles of a cyclic quadrilateral are supplementary (sum = $180^\circ$).
+- Tangent is perpendicular to the radius through point of contact.
+- Tangents from an exterior point are equal in length.
+- Alternate segment theorem: Angle between tangent and chord equals angle subtended by chord in alternate segment.
+- **$\text{Tangent}^2 = \text{Product of lengths of chord segments}$**.
+- **Incentre:** Intersection of angle bisectors.
+- **Circumcentre:** Intersection of perpendicular bisectors of sides.

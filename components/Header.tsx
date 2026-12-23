@@ -6,8 +6,9 @@ import { Pi } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { href: "/chapters", label: "Chapters" },
-  { href: "/formulas", label: "Formulas", full: "Formula Vault" },
+  { href: "/chapters", label: "Subjects" },
+  { href: "/sheets", label: "Sheet", full: "Formula Sheet" },
+  { href: "/formulas", label: "Vault", full: "Formula Vault" },
   { href: "/questions", label: "Questions" },
 ];
 
@@ -28,7 +29,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-2.5 py-1.5 sm:px-3.5 ${path.startsWith(link.href) ? "bg-accent-soft font-medium text-accent-strong" : "text-muted hover:text-ink"}`}
+                className={`rounded-full px-2 py-1.5 sm:px-3.5 ${path.startsWith(link.href) ? "bg-accent-soft font-medium text-accent-strong" : "text-muted hover:text-ink"}`}
               >
                 {link.label}
               </Link>

@@ -1,5 +1,4 @@
 [
-  {"id": "syllabus", "number": 0, "name": "Syllabus Overview", "unit": "Syllabus Overview", "subject": "maths"},
   {"id": "compound-interest", "number": 1, "name": "Compound Interest", "unit": "Commercial Mathematics", "subject": "maths"},
   {"id": "gst", "number": 2, "name": "Goods and Services Tax", "unit": "Commercial Mathematics", "subject": "maths"},
   {"id": "banking", "number": 3, "name": "Banking", "unit": "Commercial Mathematics", "subject": "maths"},

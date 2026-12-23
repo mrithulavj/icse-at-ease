@@ -71,6 +71,7 @@ export function QuestionBank() {
         (!needle ||
           [q.text, ...(q.options ?? []), chapterById.get(q.chapterId)?.name, topicById.get(q.topicId)?.name]
             .join(" ")
+            .replace(/[{}|]/g, " ")
             .toLowerCase()
             .includes(needle)),
     )

@@ -158,12 +158,12 @@ export function Flashcards({ cards }: { cards: Formula[] }) {
             )}
             {!flipped ? (
               <>
-                <span className="text-2xl font-semibold tracking-tight sm:text-3xl">{card.name}</span>
+                <span className="text-2xl font-semibold tracking-tight sm:text-3xl"><MathText>{card.name}</MathText></span>
                 <span className="text-sm text-muted">Click to reveal the answer</span>
               </>
             ) : (
               <>
-                <span className="text-sm text-muted">{card.name}</span>
+                <span className="text-sm text-muted"><MathText>{card.name}</MathText></span>
                 <span
                   className={
                     isLongAnswer
@@ -179,7 +179,7 @@ export function Flashcards({ cards }: { cards: Formula[] }) {
                     {card.variables.map((v) => (
                       <span key={v.symbol} className="flex gap-3 py-0.5">
                         <span className="math shrink-0 font-semibold">{v.symbol}</span>
-                        <span className="text-muted">{v.meaning}</span>
+                        <span className="text-muted"><MathText>{v.meaning}</MathText></span>
                       </span>
                     ))}
                   </span>

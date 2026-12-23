@@ -1,0 +1,13 @@
+## Lines of Symmetry
+- Line segment: 2
+- Angle with equal arms: 1
+- Scalene triangle: Nil
+- Isosceles triangle: 1
+- Equilateral triangle: 3
+- Parallelogram: Nil
+- Rhombus: 2
+- Rectangle: 2
+- Square: 4
+- Circle: Infinite
+- Regular pentagon: 5
+- Regular hexagon: 6
