@@ -32,8 +32,8 @@ marking scheme. The bank holds the 2027 and 2022 specimen papers and the board p
 2026. The 2010 to 2020 and 2022 questions and solutions are from icsecbsemath.com. Questions on topics
 that are no longer in the syllabus are left out, and their topic, difficulty and hints were assigned
 automatically. Question totals for 2023 to 2026 and the 2027 specimen are as printed on the papers,
-and every split of marks between steps is a suggestion, not CISCE's marking scheme. Still missing: the 2027
-diagrams for questions 1(xi), 3(iii), 5(iii), 6(ii), 7(ii), 8(ii) and 8(iii).
+and every split of marks between steps is an estimate, not CISCE's marking scheme. The 2027 diagrams were
+redrawn for this site from KnowledgeBoat's versions, not from the CISCE paper itself.
 Check the chapter list against the current CISCE syllabus for your exam year.
 
 ### Adding Physics flashcards
