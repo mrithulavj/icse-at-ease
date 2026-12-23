@@ -1,6 +1,6 @@
 # ICSE at Ease
 
-ICSE Class 10 Mathematics: formula flashcards and a chapter-wise, topic-wise question bank.
+ICSE Class 10 Mathematics and Physics: formula flashcards and a chapter-wise, topic-wise question bank.
 Next.js, TypeScript, Tailwind CSS and Lucide. No database, login or backend.
 
 ## Run
@@ -27,9 +27,10 @@ In `data/` files, write a fraction as `{{top|bottom}}` so it is stacked rather t
 | `questions.json` | Questions |
 | `solutions.json` | Step-by-step solutions, linked by `questionId` |
 
-Physics has the 2023 board paper so far, with solutions written for this site rather than taken from a
-marking scheme. The bank holds the 2027 and 2022 specimen papers and the board papers from 2010 to 2020 and 2023 to
-2026. The 2010 to 2020 and 2022 questions and solutions are from icsecbsemath.com. Questions on topics
+Physics has the board papers from 2016 to 2019 and 2023, with solutions written for this site rather than taken
+from a marking scheme. The 2016 to 2019 question text came from a transcription, not the printed papers, and one
+question from 2018, 10(a), is left out until its diagram is checked. Maths has the 2027 and 2022 specimen papers and the board papers from 2010 to 2020 and 2023 to
+2026. The Maths questions for 2010 to 2020 and 2022, with their solutions, are from icsecbsemath.com. Questions on topics
 that are no longer in the syllabus are left out, and their topic, difficulty and hints were assigned
 automatically. Question totals for 2023 to 2025 are as printed on the papers. All marks for 2026 and the 2027 specimen are estimates,
 and every split of marks between steps is a suggestion, not CISCE's marking scheme. Some 2027
