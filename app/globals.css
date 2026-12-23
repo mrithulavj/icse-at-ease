@@ -118,4 +118,4 @@
 .option-wrong, .option-wrong:hover { border: 2px solid #b91c1c; background: color-mix(in srgb, #dc2626 16%, transparent); }
 
 /* Long equations scroll inside their own line on narrow screens. */
-.tex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; white-space: normal; }
+.tex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; white-space: normal; padding: 0.35em 0; }
