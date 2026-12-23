@@ -19,6 +19,6 @@ export const subjects = [
   { id: "maths", name: "Mathematics" },
   { id: "physics", name: "Physics" },
 ] as const;
-export const chaptersOf = (subject: Subject) => chapters.filter((c) => c.subject === subject);
+export const chaptersOf = (subject: Subject) => chapters.filter((c) => c.subject === subject).sort((a, b) => a.number - b.number);
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;

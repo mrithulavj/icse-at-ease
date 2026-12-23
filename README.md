@@ -1,6 +1,6 @@
 # ICSE at Ease
 
-ICSE Class 10 Mathematics: formula flashcards and a chapter-wise, topic-wise question bank.
+ICSE Class 10 Mathematics and Physics: formula flashcards and a chapter-wise, topic-wise question bank.
 Next.js, TypeScript, Tailwind CSS and Lucide. No database, login or backend.
 
 ## Run

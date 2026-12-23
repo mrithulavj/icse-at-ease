@@ -9,7 +9,7 @@ const themeScript = `try{if(localStorage.getItem("icse-at-ease:theme")==="dark")
 
 export const metadata: Metadata = {
   title: { default: "ICSE at Ease · Class 10", template: "%s · ICSE at Ease" },
-  description: "Revise ICSE Class 10 Mathematics and Physics formulas, and practise Mathematics questions chapter by chapter.",
+  description: "Revise ICSE Class 10 Mathematics and Physics formulas, and practise board paper questions chapter by chapter.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
