@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import katex from "katex";
+import "katex/dist/katex.min.css";
 
 /** Splits text into plain runs, matrices and fractions. Fractions may sit inside one another. */
 function split(text: string): string[] {
