@@ -31,7 +31,7 @@ Check the chapter list against the current CISCE syllabus for your exam year.
 
 ### Adding Physics flashcards
 
-The Physics chapters are in `chapters.json` and have no cards yet. Add each card to `formulas.json`
+The Physics chapters are in `chapters.json`. Add each card to `formulas.json`
 with the chapter's `id` as `chapterId`:
 
 ```json
@@ -39,7 +39,7 @@ with the chapter's `id` as `chapterId`:
 ```
 
 `variables` can be `[]`; `explanation` and `example` are optional.
-Chapter ids: `phy-force`, `phy-work-energy-power`, `phy-machines`, `phy-refraction`, `phy-lens`,
+Chapter ids: `phy-units`, `phy-force`, `phy-work-energy-power`, `phy-machines`, `phy-refraction`, `phy-lens`,
 `phy-sound`, `phy-current`, `phy-household-circuits`, `phy-calorimetry`.
 
 ### Adding a real previous year question
