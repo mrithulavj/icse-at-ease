@@ -14,7 +14,7 @@ export function SolutionSteps({ question, solution }: { question: Question; solu
         {question.marksEstimated
           ? "These marks and the split between steps are an estimate, not CISCE’s marking scheme."
           : question.marks > 1
-            ? "The total is as printed on the paper. The split between steps is a suggestion, not CISCE’s marking scheme."
+            ? "The total is as printed on the paper. The split between steps is an estimate, not CISCE’s marking scheme."
             : "As printed on the paper."}
       </p>
       <ol className="space-y-3">
