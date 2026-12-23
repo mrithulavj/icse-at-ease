@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Printer, RotateCcw, Search } from "lucide-react";
 import { QuestionCard } from "./QuestionCard";
-import { chapters, chaptersOf, plural, questions, solutions, topics } from "@/lib/data";
+import { chapters, plural, questions, solutions, subjects, topics } from "@/lib/data";
 
 const NEWEST_EXAM_YEAR = 2026;
 const PAGE_SIZE = 25;
@@ -47,6 +47,7 @@ export function QuestionBank() {
   const [shown, setShown] = useState(PAGE_SIZE);
   const get = (key: string) => params.get(key) ?? "";
   const search = get("q");
+  const subject = get("subject");
   const chapter = get("chapter");
   const topic = get("topic");
   const year = get("year");
@@ -65,6 +66,7 @@ export function QuestionBank() {
   const results = questions
     .filter(
       (q) =>
+        (!subject || chapterById.get(q.chapterId)!.subject === subject) &&
         (!chapter || q.chapterId === chapter) &&
         (!topic || q.topicId === topic) &&
         (!year || (year === "sample" ? q.sample : q.year === Number(year))) &&
@@ -81,6 +83,7 @@ export function QuestionBank() {
     )
     .sort(
       (a, b) =>
+        chapterById.get(a.chapterId)!.subject.localeCompare(chapterById.get(b.chapterId)!.subject) ||
         chapterById.get(a.chapterId)!.number - chapterById.get(b.chapterId)!.number || (b.year ?? 0) - (a.year ?? 0),
     );
 
@@ -122,14 +125,19 @@ export function QuestionBank() {
         </label>
         <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-3">
           <Select
+            label="Subject" all="All subjects" value={subject}
+            onChange={(value) => update({ subject: value, chapter: "", topic: "" })}
+            options={subjects.map((s) => ({ value: s.id, label: s.name }))}
+          />
+          <Select
             label="Chapter" all="All chapters" value={chapter}
             onChange={(value) => update({ chapter: value, topic: "" })}
-            options={chaptersOf("maths").map((c) => ({ value: c.id, label: c.name }))}
+            options={chapters.filter((c) => !subject || c.subject === subject).map((c) => ({ value: c.id, label: c.name }))}
           />
           <Select
             label="Topic" all="All topics" value={topic}
             onChange={(value) => update({ topic: value, ...(value && { chapter: topicById.get(value)!.chapterId }) })}
-            options={topics.filter((t) => !chapter || t.chapterId === chapter).map((t) => ({ value: t.id, label: t.name }))}
+            options={topics.filter((t) => (!chapter || t.chapterId === chapter) && (!subject || chapterById.get(t.chapterId)!.subject === subject)).map((t) => ({ value: t.id, label: t.name }))}
           />
           <Select
             label="Year" all="All years" value={year}

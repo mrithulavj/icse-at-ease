@@ -32,5 +32,8 @@
   {"id": "phy-sound", "number": 7, "name": "Sound", "unit": "Physics", "subject": "physics"},
   {"id": "phy-current", "number": 8, "name": "Current Electricity", "unit": "Physics", "subject": "physics"},
   {"id": "phy-household-circuits", "number": 9, "name": "Electrical Power and Household Circuits", "unit": "Physics", "subject": "physics"},
-  {"id": "phy-calorimetry", "number": 11, "name": "Calorimetry", "unit": "Physics", "subject": "physics"}
+  {"id": "phy-calorimetry", "number": 11, "name": "Calorimetry", "unit": "Physics", "subject": "physics"},
+  {"id": "phy-spectrum", "number": 6, "name": "Spectrum", "unit": "Physics", "subject": "physics"},
+  {"id": "phy-electromagnetism", "number": 10, "name": "Electromagnetism", "unit": "Physics", "subject": "physics"},
+  {"id": "phy-radioactivity", "number": 12, "name": "Radioactivity", "unit": "Physics", "subject": "physics"}
 ]

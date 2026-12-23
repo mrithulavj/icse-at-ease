@@ -35,5 +35,17 @@
   {"id": "heights", "chapterId": "trigonometry", "name": "Heights and distances"},
   {"id": "mean", "chapterId": "statistics", "name": "Mean"},
   {"id": "median-mode", "chapterId": "statistics", "name": "Median and mode"},
-  {"id": "simple-prob", "chapterId": "probability", "name": "Simple events"}
+  {"id": "simple-prob", "chapterId": "probability", "name": "Simple events"},
+  {"id": "phy-t-force", "chapterId": "phy-force", "name": "Moments and centre of gravity"},
+  {"id": "phy-t-work", "chapterId": "phy-work-energy-power", "name": "Work, energy and power"},
+  {"id": "phy-t-machines", "chapterId": "phy-machines", "name": "Pulleys and machines"},
+  {"id": "phy-t-refraction", "chapterId": "phy-refraction", "name": "Refraction and total internal reflection"},
+  {"id": "phy-t-lens", "chapterId": "phy-lens", "name": "Lenses"},
+  {"id": "phy-t-spectrum", "chapterId": "phy-spectrum", "name": "Dispersion and spectrum"},
+  {"id": "phy-t-sound", "chapterId": "phy-sound", "name": "Sound and vibrations"},
+  {"id": "phy-t-current", "chapterId": "phy-current", "name": "Ohm’s law and circuits"},
+  {"id": "phy-t-household", "chapterId": "phy-household-circuits", "name": "Household circuits and power"},
+  {"id": "phy-t-magnet", "chapterId": "phy-electromagnetism", "name": "Magnetic effect of current"},
+  {"id": "phy-t-heat", "chapterId": "phy-calorimetry", "name": "Heat capacity and latent heat"},
+  {"id": "phy-t-radio", "chapterId": "phy-radioactivity", "name": "Radioactivity"}
 ]
