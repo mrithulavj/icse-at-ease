@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf8f3;
+  --color-surface: #fffefb;
+  --color-ink: #17233d;
+  --color-muted: #5b6478;
+  --color-line: #e6e1d5;
+  --color-sage: #3f6f58;
+  --color-sage-dark: #315944;
+  --color-sage-soft: #edf3ee;
+  --color-amber-soft: #fdf3da;
+  --color-amber-line: #e4bd62;
+  --color-amber-ink: #7a5408;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-math: "Cambria Math", "STIX Two Math", Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-sage; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+}
+
+@utility card { @apply rounded-2xl border border-line bg-surface; }
+@utility card-link { @apply rounded-2xl border border-line bg-surface block p-5 transition-colors hover:border-sage; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-sage disabled:opacity-40; }
+@utility btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-sage bg-sage px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-sage-dark disabled:opacity-40; }
+@utility field { @apply h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm; }
+@utility chip { @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs text-muted; }
+@utility math { @apply font-math; }
+@utility wrap { @apply mx-auto w-full max-w-5xl px-5; }
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .card { border-color: #ccc; }
+  .avoid-break { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
