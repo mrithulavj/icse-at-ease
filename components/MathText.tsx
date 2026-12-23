@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import katex from "katex";
 
 /** Splits text into plain runs, matrices and fractions. Fractions may sit inside one another. */
 function split(text: string): string[] {
@@ -7,7 +8,10 @@ function split(text: string): string[] {
   let i = 0;
   while (i < text.length) {
     let end = -1;
-    if (text.startsWith("{{", i)) {
+    if (text[i] === "$") {
+      const close = text.indexOf("$", i + 1);
+      if (close > 0) end = close + 1;
+    } else if (text.startsWith("{{", i)) {
       let depth = 0;
       for (let j = i; j < text.length; j++) {
         if (text.startsWith("{{", j)) { depth++; j++; }
@@ -36,12 +40,16 @@ function halves(body: string): [string, string] {
   return [body, ""];
 }
 
-/** Plain Unicode maths, with {{top|bottom}} stacked as a fraction and [[a, b], [c, d]] drawn as a matrix. */
+/** Plain Unicode maths and $LaTeX$, with {{top|bottom}} stacked as a fraction and [[a, b], [c, d]] drawn as a matrix. */
 export function MathText({ children }: { children: string }) {
   const parts = split(children);
   return (
     <span className="math whitespace-pre-wrap">
       {parts.map((part, i) => {
+        if (part.length > 1 && part.startsWith("$") && part.endsWith("$")) {
+          const html = katex.renderToString(`\\displaystyle ${part.slice(1, -1)}`, { throwOnError: false, strict: false });
+          return <span key={i} className="tex" dangerouslySetInnerHTML={{ __html: html }} />;
+        }
         if (part.startsWith("{{")) {
           const [top, bottom] = halves(part.slice(2, -2));
           return (

@@ -27,8 +27,10 @@ In `data/` files, write a fraction as `{{top|bottom}}` so it is stacked rather t
 | `questions.json` | Questions |
 | `solutions.json` | Step-by-step solutions, linked by `questionId` |
 
-The bank holds the 2027 specimen paper and the 2026, 2025, 2024 and 2023 board papers. Question totals
-for 2023 to 2025 are as printed on the papers. All marks for 2026 and the 2027 specimen are estimates,
+The bank holds the 2027 and 2022 specimen papers and the board papers from 2010 to 2020 and 2023 to
+2026. The 2010 to 2020 and 2022 questions and solutions are from icsecbsemath.com. Questions on topics
+that are no longer in the syllabus are left out, and their topic, difficulty and hints were assigned
+automatically. Question totals for 2023 to 2025 are as printed on the papers. All marks for 2026 and the 2027 specimen are estimates,
 and every split of marks between steps is a suggestion, not CISCE's marking scheme. Some 2027
 diagrams are missing.
 Check the chapter list against the current CISCE syllabus for your exam year.

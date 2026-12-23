@@ -6,6 +6,8 @@ export function oneStepPerLine(text: string): string {
   return text
     .split("\n")
     .flatMap((line) => {
+      // LaTeX lines already hold one step each.
+      if (line.includes("$")) return [line];
       const out: string[] = [];
       let depth = 0;
       let start = 0;

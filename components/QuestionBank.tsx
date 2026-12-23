@@ -7,6 +7,7 @@ import { QuestionCard } from "./QuestionCard";
 import { chapters, chaptersOf, plural, questions, solutions, topics } from "@/lib/data";
 
 const NEWEST_EXAM_YEAR = 2026;
+const PAGE_SIZE = 25;
 const examYears = [
   ...new Set([
     ...Array.from({ length: 15 }, (_, i) => NEWEST_EXAM_YEAR - i),
@@ -43,6 +44,7 @@ export function QuestionBank() {
   // Filters live in the URL, so a filtered view can be bookmarked or shared.
   const params = useSearchParams();
   const [open, setOpen] = useState<Set<string>>(new Set());
+  const [shown, setShown] = useState(PAGE_SIZE);
   const get = (key: string) => params.get(key) ?? "";
   const search = get("q");
   const chapter = get("chapter");
@@ -55,6 +57,7 @@ export function QuestionBank() {
   const update = (changes: Record<string, string>) => {
     const next = new URLSearchParams(params.toString());
     Object.entries(changes).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)));
+    setShown(PAGE_SIZE);
     window.history.replaceState(null, "", next.size ? `?${next}` : window.location.pathname);
   };
 
@@ -71,7 +74,8 @@ export function QuestionBank() {
         (!needle ||
           [q.text, ...(q.options ?? []), chapterById.get(q.chapterId)?.name, topicById.get(q.topicId)?.name]
             .join(" ")
-            .replace(/[{}|]/g, " ")
+            .replace(/\\[a-zA-Z]+|[{}|$\\]/g, " ")
+            .replace(/\s+/g, " ")
             .toLowerCase()
             .includes(needle)),
     )
@@ -80,6 +84,11 @@ export function QuestionBank() {
         chapterById.get(a.chapterId)!.number - chapterById.get(b.chapterId)!.number || (b.year ?? 0) - (a.year ?? 0),
     );
 
+  // The whole list is long, so it is drawn a page at a time. Printing shows everything.
+  const printAll = () => {
+    setShown(results.length);
+    setTimeout(() => window.print(), 100);
+  };
   const allOpen = results.length > 0 && results.every((q) => open.has(q.id));
   const toggleAll = () => setOpen(allOpen ? new Set() : new Set(results.map((q) => q.id)));
   const toggle = (id: string) => {
@@ -160,14 +169,14 @@ export function QuestionBank() {
             {allOpen ? <EyeOff size={15} aria-hidden /> : <Eye size={15} aria-hidden />}
             {allOpen ? "Hide all solutions" : "Show all solutions"}
           </button>
-          <button className="btn" onClick={() => window.print()} disabled={!results.length}>
+          <button className="btn" onClick={printAll} disabled={!results.length}>
             <Printer size={15} aria-hidden /> Print questions
           </button>
         </div>
       </div>
 
       <div className="mt-6 space-y-4">
-        {results.map((q) => (
+        {results.slice(0, shown).map((q) => (
           <QuestionCard
             key={q.id}
             question={q}
@@ -178,6 +187,11 @@ export function QuestionBank() {
             onToggle={() => toggle(q.id)}
           />
         ))}
+        {results.length > shown && (
+          <button className="btn no-print mx-auto flex" onClick={() => setShown(shown + PAGE_SIZE)}>
+            Show more ({results.length - shown} left)
+          </button>
+        )}
         {!results.length && (
           <p className="card p-10 text-center text-muted">No questions match these filters. Try resetting them.</p>
         )}
