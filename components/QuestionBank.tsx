@@ -8,6 +8,7 @@ import { chapters, plural, questions, solutions, subjects, topics } from "@/lib/
 
 const NEWEST_EXAM_YEAR = 2026;
 const PAGE_SIZE = 25;
+const paperOrder = new Intl.Collator("en", { numeric: true });
 const examYears = [
   ...new Set([
     ...Array.from({ length: 15 }, (_, i) => NEWEST_EXAM_YEAR - i),
@@ -63,7 +64,7 @@ export function QuestionBank() {
   };
 
   const needle = search.trim().toLowerCase();
-  const results = questions
+  const matches = questions
     .filter(
       (q) =>
         (!subject || chapterById.get(q.chapterId)!.subject === subject) &&
@@ -80,12 +81,16 @@ export function QuestionBank() {
             .replace(/\s+/g, " ")
             .toLowerCase()
             .includes(needle)),
-    )
-    .sort(
-      (a, b) =>
-        chapterById.get(a.chapterId)!.subject.localeCompare(chapterById.get(b.chapterId)!.subject) ||
-        chapterById.get(a.chapterId)!.number - chapterById.get(b.chapterId)!.number || (b.year ?? 0) - (a.year ?? 0),
     );
+  // One year reads like the paper itself; otherwise questions are grouped by chapter, newest first.
+  const results = year
+    ? [...matches].sort((a, b) => paperOrder.compare(a.questionNumber ?? "", b.questionNumber ?? ""))
+    : [...matches].sort(
+        (a, b) =>
+          chapterById.get(a.chapterId)!.subject.localeCompare(chapterById.get(b.chapterId)!.subject) ||
+          chapterById.get(a.chapterId)!.number - chapterById.get(b.chapterId)!.number ||
+          (b.year ?? 0) - (a.year ?? 0),
+      );
 
   // The whole list is long, so it is drawn a page at a time. Printing shows everything.
   const printAll = () => {
@@ -108,6 +113,22 @@ export function QuestionBank() {
           have no board question here yet.
         </p>
       )}
+
+      <nav aria-label="Browse by year" className="no-print mb-5 flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-sm font-medium text-muted">By year</span>
+        {examYears.filter((y) => questions.some((q) => q.year === y)).map((y) => (
+          <button
+            key={y}
+            type="button"
+            aria-pressed={year === String(y)}
+            className={`rounded-full border px-3 py-1 text-sm ${year === String(y) ? "border-accent bg-accent-soft font-medium text-accent-strong" : "border-line text-muted hover:border-accent hover:text-ink"}`}
+            // A year starts a fresh view, so an earlier topic choice cannot leave it empty.
+            onClick={() => update({ year: year === String(y) ? "" : String(y), chapter: "", topic: "", q: "", marks: "", difficulty: "", type: "" })}
+          >
+            {y}
+          </button>
+        ))}
+      </nav>
 
       <div className="card no-print p-5 sm:p-6">
         <label className="block text-sm font-medium">

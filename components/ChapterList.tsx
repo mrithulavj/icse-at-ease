@@ -8,8 +8,7 @@ type Props = { subject: Subject; base: "/chapters" | "/formulas" | "/sheets"; on
 export function ChapterList({ subject, base, only }: Props) {
   const list = chaptersOf(subject).filter((c) => !only || only.includes(c.id));
   const units = [...new Set(list.map((c) => c.unit))];
-  // Physics has no question bank yet, so its chapters open the Formula Vault directly.
-  const root = subject === "maths" || base === "/sheets" ? base : "/formulas";
+  const root = base;
   return (
     <div className="space-y-8">
       {units.map((unit) => (
