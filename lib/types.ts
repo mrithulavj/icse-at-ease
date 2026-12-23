@@ -29,12 +29,24 @@ export type Question = {
   table?: string[][];
   /** Diagram, as a path inside /public. */
   image?: string;
+  /** True for CISCE specimen (model) papers. */
+  specimen?: boolean;
+  /** True when no marks are printed in the source, so ours are a guess. */
+  marksEstimated?: boolean;
+  /** Index of the right option, for multiple-choice questions. */
+  correct?: number;
   /** Editor's remark, e.g. about a misprint in the paper. */
   note?: string;
 };
 export type SolutionStep = {
   working: string;
   formula?: string;
+  /** Marks this step earns in the marking scheme. */
+  marks?: number;
+  /** Graph or construction, as a path inside /public. */
+  image?: string;
+  /** Working table; the first cell of each row is its label. */
+  table?: string[][];
   explanation?: string;
   importantManipulation?: string;
   commonMistake?: string;

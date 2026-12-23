@@ -8,7 +8,7 @@ export default function Home() {
   const sections = [
     { href: "/sheets", icon: ScrollText, title: "Formula Sheet", meta: plural(chapters.filter((c) => hasSheet(c.id)).length, "chapter") },
     { href: "/formulas", icon: Layers, title: "Formula Vault", meta: plural(formulas.length, "flashcard") },
-    { href: "/questions", icon: FileText, title: "Previous Year Questions", meta: `${questions.filter((q) => !q.sample).length} from board papers · ${plural(questions.filter((q) => q.sample).length, "sample")}` },
+    { href: "/questions", icon: FileText, title: "Previous Year Questions", meta: `${questions.filter((q) => !q.specimen).length} from board papers · ${questions.filter((q) => q.specimen).length} from the 2027 specimen` },
   ];
   return (
     <>

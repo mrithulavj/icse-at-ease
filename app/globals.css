@@ -106,3 +106,13 @@
 @media (max-width: 640px) {
   .sheet :not(td) > .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 0.15em 0; }
 }
+
+/* Boxed formulas and final answers in solutions. */
+.formula-box { border: 1.5px solid var(--color-accent); border-radius: 0.5rem; padding: 0.5rem 0.875rem; width: fit-content; max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
+.answer-box { margin-top: 1rem; border: 2px solid var(--color-accent); border-radius: 0.75rem; padding: 0.75rem 1rem; background: var(--color-accent-soft); }
+
+/* Multiple-choice options. */
+.option { display: flex; align-items: center; gap: 0.25rem; width: 100%; text-align: left; border: 1px solid var(--color-line); border-radius: 0.75rem; padding: 0.5rem 0.75rem; cursor: pointer; }
+.option:hover { border-color: var(--color-accent); }
+.option-right, .option-right:hover { border: 2px solid #15803d; background: color-mix(in srgb, #16a34a 16%, transparent); }
+.option-wrong, .option-wrong:hover { border: 2px solid #b91c1c; background: color-mix(in srgb, #dc2626 16%, transparent); }

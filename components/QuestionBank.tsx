@@ -126,8 +126,11 @@ export function QuestionBank() {
             label="Year" all="All years" value={year}
             onChange={(value) => update({ year: value })}
             options={[
-              ...examYears.map((y) => ({ value: String(y), label: `${y} (${questions.filter((q) => q.year === y).length})` })),
-              { value: "sample", label: "Sample questions" },
+              ...examYears.map((y) => ({
+                value: String(y),
+                label: `${questions.some((q) => q.year === y && q.specimen) ? "Specimen " : ""}${y} (${questions.filter((q) => q.year === y).length})`,
+              })),
+              ...(questions.some((q) => q.sample) ? [{ value: "sample", label: "Sample questions" }] : []),
             ]}
           />
           <Select
