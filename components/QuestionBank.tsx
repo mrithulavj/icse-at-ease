@@ -53,6 +53,13 @@ export function QuestionBank() {
   const scope = subject || subjectOf(chapter);
   const pool = inSubject(scope);
   const examYears = [...new Set(pool.flatMap((q) => (q.year ? [q.year] : [])))].sort((a, b) => b - a);
+  // A year can hold a specimen paper in one subject and a board paper in the other.
+  const yearLabel = (y: number) => {
+    const papers = pool.filter((q) => q.year === y);
+    if (papers.every((q) => q.specimen)) return `${y} specimen`;
+    const specimens = subjects.filter((s) => papers.some((q) => q.specimen && subjectOf(q.chapterId) === s.id));
+    return specimens.length ? `${y} (${specimens.map((s) => s.name).join(", ")}: specimen)` : String(y);
+  };
   const marksList = [...new Set(pool.map((q) => q.marks))].sort((a, b) => a - b);
   const types = [...new Set(pool.map((q) => q.type))].sort();
 
@@ -142,7 +149,7 @@ export function QuestionBank() {
             // A year starts a fresh view, so an earlier topic choice cannot leave it empty.
             onClick={() => update({ year: year === String(y) ? "" : String(y), subject: scope, chapter: "", topic: "", q: "", marks: "", difficulty: "", type: "" })}
           >
-            {y}
+            {yearLabel(y)}
           </button>
         ))}
       </nav>
@@ -183,7 +190,7 @@ export function QuestionBank() {
             options={[
               ...examYears.map((y) => ({
                 value: String(y),
-                label: `${pool.some((q) => q.year === y && q.specimen) ? "Specimen " : ""}${y} (${pool.filter((q) => q.year === y).length})`,
+                label: `${yearLabel(y)} · ${plural(pool.filter((q) => q.year === y).length, "question")}`,
               })),
               ...(pool.some((q) => q.sample) ? [{ value: "sample", label: "Sample questions" }] : []),
             ]}

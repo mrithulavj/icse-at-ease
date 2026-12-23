@@ -20,7 +20,7 @@ export function QuestionCard({ question: q, solution, chapterName, topicName, op
       <div className="avoid-break">
         <div className="flex flex-wrap items-center gap-2">
           {q.sample && <span className="chip border-amber-line! bg-amber-soft font-semibold text-amber-ink!">SAMPLE · not a PYQ</span>}
-          <span className="chip">{q.specimen ? `Specimen ${q.year}` : (q.year ?? "No exam year")}</span>
+          <span className="chip">{q.specimen ? `${q.year} specimen paper` : (q.year ?? "No exam year")}</span>
           <span className="chip">Q. {q.questionNumber}</span>
           <span className="chip">{q.marks} {q.marks === 1 ? "mark" : "marks"}{q.marksEstimated ? " (est.)" : ""}</span>
           <span className="chip">{q.difficulty}</span>
