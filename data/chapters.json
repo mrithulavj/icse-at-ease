@@ -35,5 +35,17 @@
   {"id": "phy-calorimetry", "number": 11, "name": "Calorimetry", "unit": "Physics", "subject": "physics"},
   {"id": "phy-spectrum", "number": 6, "name": "Spectrum", "unit": "Physics", "subject": "physics"},
   {"id": "phy-electromagnetism", "number": 10, "name": "Electromagnetism", "unit": "Physics", "subject": "physics"},
-  {"id": "phy-radioactivity", "number": 12, "name": "Radioactivity", "unit": "Physics", "subject": "physics"}
+  {"id": "phy-radioactivity", "number": 12, "name": "Radioactivity", "unit": "Physics", "subject": "physics"},
+  {"id": "chem-periodic", "number": 1, "name": "Periodic Table", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-bonding", "number": 2, "name": "Chemical Bonding", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-acids", "number": 3, "name": "Acids, Bases and Salts", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-analytical", "number": 4, "name": "Analytical Chemistry", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-mole", "number": 5, "name": "Mole Concept and Stoichiometry", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-electrolysis", "number": 6, "name": "Electrolysis", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-metallurgy", "number": 7, "name": "Metallurgy", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-hcl", "number": 8, "name": "Hydrogen Chloride", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-ammonia", "number": 9, "name": "Ammonia", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-nitric", "number": 10, "name": "Nitric Acid", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-sulphuric", "number": 11, "name": "Sulphuric Acid", "unit": "Chemistry", "subject": "chemistry"},
+  {"id": "chem-organic", "number": 12, "name": "Organic Chemistry", "unit": "Chemistry", "subject": "chemistry"}
 ]

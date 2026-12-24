@@ -31,11 +31,12 @@ function Tabs({ panels, active }: { panels: Panels; active: Subject }) {
 }
 
 function FromUrl({ panels }: { panels: Panels }) {
-  const active = useSearchParams().get("subject") === "physics" ? "physics" : "maths";
+  const param = useSearchParams().get("subject");
+  const active = subjects.find((s) => s.id === param)?.id ?? "maths";
   return <Tabs panels={panels} active={active} />;
 }
 
-/** Maths / Physics switch. The choice is kept in the URL, so Back links return to it. */
+/** Subject switch. The choice is kept in the URL, so Back links return to it. */
 export function SubjectTabs({ panels }: { panels: Panels }) {
   return (
     <Suspense fallback={<Tabs panels={panels} active="maths" />}>

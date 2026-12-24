@@ -16,6 +16,7 @@ export default function SheetsPage() {
         panels={{
           maths: <ChapterList subject="maths" base="/sheets" only={only} />,
           physics: <ChapterList subject="physics" base="/sheets" only={only} />,
+          chemistry: <ChapterList subject="chemistry" base="/sheets" only={only} />,
         }}
       />
     </>

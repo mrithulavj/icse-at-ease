@@ -18,6 +18,7 @@ export const questionsOf = (chapterId: string) => questions.filter((q) => q.chap
 export const subjects = [
   { id: "maths", name: "Mathematics" },
   { id: "physics", name: "Physics" },
+  { id: "chemistry", name: "Chemistry" },
 ] as const;
 export const chaptersOf = (subject: Subject) => chapters.filter((c) => c.subject === subject).sort((a, b) => a.number - b.number);
 

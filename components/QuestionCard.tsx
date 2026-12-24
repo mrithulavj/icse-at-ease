@@ -26,7 +26,7 @@ export function QuestionCard({ question: q, solution, chapterName, topicName, op
           <span className="chip">{q.difficulty}</span>
           <span className="chip">{q.type}</span>
         </div>
-        <p className="mt-3 text-xs text-muted">{chapterName} › {topicName}</p>
+        <p className="mt-3 text-xs text-muted">{chapterName === topicName ? chapterName : `${chapterName} › ${topicName}`}</p>
         <p className="mt-2 text-lg leading-relaxed"><MathText>{q.text}</MathText></p>
         {q.table && (
           <div className="mt-3">

@@ -30,7 +30,8 @@ In `data/` files, write a fraction as `{{top|bottom}}` so it is stacked rather t
 Physics has the board papers from 2016 to 2020, 2022 (Semester 2 only) and 2023 to 2026, and the 2027 specimen
 paper, with solutions written for this site rather than taken from a marking scheme. Apart from 2023, the question
 text came from a transcription, not the printed papers, the diagrams were redrawn for this site, and one
-question from 2018, 10(a), is left out until its diagram is checked. Maths has the 2027 and 2022 specimen papers and the board papers from 2010 to 2020 and 2023 to
+question from 2018, 10(a), is left out until its diagram is checked. Chemistry has the 2027 specimen and the 2024 to 2026 papers. Its questions and answers follow text supplied to
+the project, the explanations were rewritten, and all marks are estimates. Maths has the 2027 and 2022 specimen papers and the board papers from 2010 to 2020 and 2023 to
 2026. The Maths solutions for 2010 to 2020 and 2022 are from icsecbsemath.com. Questions on topics
 that are no longer in the syllabus are left out, and their topic, difficulty and hints were assigned
 automatically. Question totals for 2023 to 2026 and the 2027 specimen are as printed on the papers,

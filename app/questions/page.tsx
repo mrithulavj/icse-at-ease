@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Previous Year Questions" };
 export default function QuestionsPage() {
   return (
     <>
-      <PageHeading title="Previous Year Questions" subtitle="Mathematics and Physics. Filter by chapter, topic, year, marks and more." />
+      <PageHeading title="Previous Year Questions" subtitle="Mathematics, Physics and Chemistry. Filter by chapter, topic, year, marks and more." />
       <Suspense fallback={<p className="text-muted">Loading questions…</p>}>
         <QuestionBank />
       </Suspense>

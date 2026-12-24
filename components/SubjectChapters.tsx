@@ -7,6 +7,7 @@ export function SubjectChapters({ base }: { base: "/chapters" | "/formulas" }) {
       panels={{
         maths: <ChapterList subject="maths" base={base} />,
         physics: <ChapterList subject="physics" base={base} />,
+        chemistry: <ChapterList subject="chemistry" base={base} />,
       }}
     />
   );

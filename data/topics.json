@@ -47,5 +47,17 @@
   {"id": "phy-t-household", "chapterId": "phy-household-circuits", "name": "Household circuits and power"},
   {"id": "phy-t-magnet", "chapterId": "phy-electromagnetism", "name": "Magnetic effect of current"},
   {"id": "phy-t-heat", "chapterId": "phy-calorimetry", "name": "Heat capacity and latent heat"},
-  {"id": "phy-t-radio", "chapterId": "phy-radioactivity", "name": "Radioactivity"}
+  {"id": "phy-t-radio", "chapterId": "phy-radioactivity", "name": "Radioactivity"},
+  {"id": "chem-t-periodic", "chapterId": "chem-periodic", "name": "Periodic Table"},
+  {"id": "chem-t-bonding", "chapterId": "chem-bonding", "name": "Chemical Bonding"},
+  {"id": "chem-t-acids", "chapterId": "chem-acids", "name": "Acids, Bases and Salts"},
+  {"id": "chem-t-analytical", "chapterId": "chem-analytical", "name": "Analytical Chemistry"},
+  {"id": "chem-t-mole", "chapterId": "chem-mole", "name": "Mole Concept and Stoichiometry"},
+  {"id": "chem-t-electrolysis", "chapterId": "chem-electrolysis", "name": "Electrolysis"},
+  {"id": "chem-t-metallurgy", "chapterId": "chem-metallurgy", "name": "Metallurgy"},
+  {"id": "chem-t-hcl", "chapterId": "chem-hcl", "name": "Hydrogen Chloride"},
+  {"id": "chem-t-ammonia", "chapterId": "chem-ammonia", "name": "Ammonia"},
+  {"id": "chem-t-nitric", "chapterId": "chem-nitric", "name": "Nitric Acid"},
+  {"id": "chem-t-sulphuric", "chapterId": "chem-sulphuric", "name": "Sulphuric Acid"},
+  {"id": "chem-t-organic", "chapterId": "chem-organic", "name": "Organic Chemistry"}
 ]

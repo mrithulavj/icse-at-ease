@@ -9,6 +9,7 @@ export function ChapterList({ subject, base, only }: Props) {
   const list = chaptersOf(subject).filter((c) => !only || only.includes(c.id));
   const units = [...new Set(list.map((c) => c.unit))];
   const root = base;
+  if (!list.length) return <p className="card px-5 py-4 text-sm text-muted">No notes yet for this subject.</p>;
   return (
     <div className="space-y-8">
       {units.map((unit) => (
